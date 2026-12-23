@@ -88,11 +88,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .brand-text b{font-size:17px;font-weight:900;letter-spacing:-.02em}
 .brand-text span{font-size:12px;color:var(--muted)}
 .brand-tag{margin-left:auto;flex:none;background:var(--tealTint);color:var(--teal);font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;line-height:1.4}
-.hero{padding:2px 0 0}
-.hero-disclosure{
-  margin:8px 0 6px;padding:6px 10px;font-size:13px;line-height:1.45;font-weight:700;
-  color:var(--ink2);background:var(--surface);border:1px dashed var(--line);border-radius:10px;
-}
+.hero{padding:8px 0 0}
 h1{margin:2px 0 4px;font-size:26px;line-height:1.22;letter-spacing:-.03em;font-weight:900}
 .hero-lead{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--ink2)}
 
@@ -153,11 +149,7 @@ h2{font-size:18px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 6px;font-w
   border-color:var(--red);
   box-shadow:0 0 0 3px rgba(190,58,27,.20), 0 8px 20px rgba(190,58,27,.14);
 }
-.card-disclosure{
-  margin:0 0 8px;padding:4px 8px 4px 10px;border-left:4px solid var(--yellow);
-  font-size:12px;line-height:1.45;font-weight:700;color:var(--ink2);
-  background:var(--paper);border-radius:0 8px 8px 0;
-}
+.card-disclosure{margin:0 0 6px;font-size:11.5px;line-height:1.45;font-weight:600;color:var(--muted)}
 .card-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .status-badge{
   display:inline-flex;align-items:center;min-height:28px;padding:2px 9px;border-radius:999px;
@@ -301,7 +293,6 @@ details.more[open] summary::after{content:"−"}
 
   <main id="top">
     <header class="hero">
-      <p class="hero-disclosure" id="hero-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <h1>릴스 속 번호로 찾는<br>상품 번호 허브</h1>
       <p class="hero-lead">번호 3자리를 넣으면 해당 카드로 바로 이동해요.</p>
 
@@ -315,7 +306,7 @@ details.more[open] summary::after{content:"−"}
       </form>
 
       <div class="filter-row" role="group" aria-label="상품 필터">
-        <button type="button" class="filter-btn" id="filter-all" aria-pressed="true">전체 카드 10</button>
+        <button type="button" class="filter-btn" id="filter-all" aria-pressed="true">전체 카드 11</button>
         <button type="button" class="filter-btn" id="filter-top" aria-pressed="false">이번 주 대표 3개</button>
       </div>
     </header>
@@ -352,7 +343,6 @@ details.more[open] summary::after{content:"−"}
       <div class="product-list">
 
         <article class="product product-soon" id="p101" data-code="101" data-status="soon" data-top="true" data-short="준비 중" aria-labelledby="p101-title">
-          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="card-head">
             <span class="code-badge">101</span>
             <span class="status-badge status-soon">준비 중</span>
@@ -365,6 +355,7 @@ details.more[open] summary::after{content:"−"}
             <li>상품 링크는 검수와 승인 뒤에 연결돼요.</li>
           </ul>
           <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <!-- COUPANG_LINK_SLOT:p101 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
           <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="101번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
           <details class="more">
@@ -377,7 +368,6 @@ details.more[open] summary::after{content:"−"}
         </article>
 
         <article class="product product-soon" id="p102" data-code="102" data-status="soon" data-top="true" data-short="준비 중" aria-labelledby="p102-title">
-          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="card-head">
             <span class="code-badge">102</span>
             <span class="status-badge status-soon">준비 중</span>
@@ -390,6 +380,7 @@ details.more[open] summary::after{content:"−"}
             <li>확인되지 않은 효능·후기는 표시하지 않아요.</li>
           </ul>
           <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <!-- COUPANG_LINK_SLOT:p102 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
           <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="102번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
           <details class="more">
@@ -423,7 +414,6 @@ details.more[open] summary::after{content:"−"}
         </article>
 
         <article class="product product-soon" id="p103" data-code="103" data-status="soon" data-top="true" data-short="준비 중" aria-labelledby="p103-title">
-          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="card-head">
             <span class="code-badge">103</span>
             <span class="status-badge status-soon">준비 중</span>
@@ -440,7 +430,6 @@ details.more[open] summary::after{content:"−"}
         </article>
 
         <article class="product product-soon" id="p104" data-code="104" data-status="soon" data-short="준비 중" aria-labelledby="p104-title">
-          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="card-head">
             <span class="code-badge">104</span>
             <span class="status-badge status-soon">준비 중</span>
@@ -457,7 +446,6 @@ details.more[open] summary::after{content:"−"}
         </article>
 
         <article class="product product-soon" id="p105" data-code="105" data-status="soon" data-short="준비 중" aria-labelledby="p105-title">
-          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="card-head">
             <span class="code-badge">105</span>
             <span class="status-badge status-soon">준비 중</span>
@@ -474,7 +462,6 @@ details.more[open] summary::after{content:"−"}
         </article>
 
         <article class="product product-soon" id="p106" data-code="106" data-status="soon" data-short="아이홈 이지스탠드 우산꽂이" aria-labelledby="p106-title">
-          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="card-head">
             <span class="code-badge">106</span>
             <span class="status-badge status-soon">준비 중</span>
@@ -483,6 +470,7 @@ details.more[open] summary::after{content:"−"}
           <p class="card-sub">기둥 사이에 꽂아 세우는 스탠드형 · 치수·설치 조건은 상품 페이지에서 확인</p>
           <p class="soon-line">상품 링크 준비와 검수를 거친 뒤 열려요.</p>
           <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <!-- COUPANG_LINK_SLOT:p106 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
           <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="106번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
           <details class="more">
@@ -494,7 +482,6 @@ details.more[open] summary::after{content:"−"}
         </article>
 
         <article class="product product-soon" id="p107" data-code="107" data-status="soon" data-short="앤슬론 몰리 회전 책장" aria-labelledby="p107-title">
-          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="card-head">
             <span class="code-badge">107</span>
             <span class="status-badge status-soon">준비 중</span>
@@ -503,6 +490,7 @@ details.more[open] summary::after{content:"−"}
           <p class="card-sub">투명 패널 회전 책장 · 단수·너비 옵션과 설치 조건은 상품 페이지에서 확인</p>
           <p class="soon-line">상품 링크 준비와 검수를 거친 뒤 열려요.</p>
           <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <!-- COUPANG_LINK_SLOT:p107 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
           <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="107번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
           <details class="more">
@@ -514,7 +502,6 @@ details.more[open] summary::after{content:"−"}
         </article>
 
         <article class="product product-soon" id="p108" data-code="108" data-status="soon" data-short="GOOD MOMENT 회전 전신거울 행거" aria-labelledby="p108-title">
-          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <div class="card-head">
             <span class="code-badge">108</span>
             <span class="status-badge status-soon">준비 중</span>
@@ -523,6 +510,7 @@ details.more[open] summary::after{content:"−"}
           <p class="card-sub">회전 전신거울·수납 옷걸이 · 치수·설치 조건은 상품 페이지에서 확인</p>
           <p class="soon-line">상품 링크 준비와 검수를 거친 뒤 열려요.</p>
           <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <!-- COUPANG_LINK_SLOT:p108 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
           <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="108번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
           <details class="more">
@@ -533,8 +521,7 @@ details.more[open] summary::after{content:"−"}
           </details>
         </article>
 
-        <article class="product product-soon" id="p109" data-code="109" data-status="soon" data-short="벨노르 현관벤치 신발장" aria-labelledby="p109-title">
-          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <article class="product product-soon" id="p109" data-code="109" data-status="soon" data-short="현관벤치" aria-labelledby="p109-title">
           <div class="card-head">
             <span class="code-badge">109</span>
             <span class="status-badge status-soon">준비 중</span>
@@ -543,12 +530,33 @@ details.more[open] summary::after{content:"−"}
           <p class="card-sub">대나무 2단 신발 수납 벤치 · 치수·조립 조건은 상품 페이지에서 확인</p>
           <p class="soon-line">상품 링크 준비와 검수를 거친 뒤 열려요.</p>
           <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
           <!-- COUPANG_LINK_SLOT:p109 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
           <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="109번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
           <details class="more">
             <summary>준비 중 카드 안내 펼치기</summary>
             <div class="more-body">
               <p>109번 상품은 확정됐고, 지금은 상품 링크를 준비 중이에요. 옵션 구성과 치수는 검수 뒤에 표시돼요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-soon" id="p110" data-code="110" data-status="soon" data-short="아크릴장" aria-labelledby="p110-title">
+          <div class="card-head">
+            <span class="code-badge">110</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p110-title">110번 · McEDA 아크릴 케이스 가방 피규어 보관함 장식장, 투명선반(27x18x22), 2개</h3>
+          <p class="card-sub">투명 아크릴 2개입 진열 케이스 · 치수·조립 조건은 상품 페이지에서 확인</p>
+          <p class="soon-line">상품 링크 준비와 검수를 거친 뒤 열려요.</p>
+          <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <!-- COUPANG_LINK_SLOT:p110 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
+          <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="110번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
+          <details class="more">
+            <summary>준비 중 카드 안내 펼치기</summary>
+            <div class="more-body">
+              <p>110번 상품은 확정됐고, 지금은 상품 링크를 준비 중이에요. 옵션 구성과 치수는 검수 뒤에 표시돼요.</p>
             </div>
           </details>
         </article>
@@ -649,7 +657,7 @@ details.more[open] summary::after{content:"−"}
   }
 
   function isValidCode(n) {
-    return !isNaN(n) && ((n >= 101 && n <= 109) || n === 901);
+    return !isNaN(n) && ((n >= 101 && n <= 110) || n === 901);
   }
 
   function setStatus(text) {
@@ -745,8 +753,8 @@ details.more[open] summary::after{content:"−"}
       state.topOnly = false;
       applyFilter();
       cards.forEach(function (c) { c.classList.remove("is-target"); });
-      showStrip("등록되지 않은 번호예요. 101~109 중에서 입력해 주세요.", true);
-      setStatus("등록되지 않은 번호예요. 101~109 중에서 입력해 주세요.");
+      showStrip("등록되지 않은 번호예요. 101~110 중에서 입력해 주세요.", true);
+      setStatus("등록되지 않은 번호예요. 101~110 중에서 입력해 주세요.");
       updateStickyCta(null);
       return false;
     }
