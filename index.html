@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상품 번호 허브 | 특이템 창고</title>
+<meta name="description" content="릴스 속 번호로 상품을 찾는 모바일 번호 허브예요. 번호별 상품 카드와 [정보] 비제휴 정보 글을 모았고 가격은 변동될 수 있어요.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#F6EFDF">
+<link rel="canonical" href="https://lpcity8-max.github.io/item-hub/">
+<meta property="og:site_name" content="특이템 창고">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="상품 번호 허브 | 특이템 창고">
+<meta property="og:description" content="릴스·카드에서 본 번호로 바로 찾기. 번호 3자리를 넣으면 해당 상품 카드로 이동해요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lpcity8-max.github.io/item-hub/">
+<meta property="og:image" content="https://lpcity8-max.github.io/item-hub/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="특이템 창고 · 상품 번호 허브">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="상품 번호 허브 | 특이템 창고">
+<meta name="twitter:description" content="릴스·카드에서 본 번호로 바로 찾기. 번호 3자리를 넣으면 해당 상품 카드로 이동해요.">
+<meta name="twitter:image" content="https://lpcity8-max.github.io/item-hub/og-image.png">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAzElEQVR42mNgGGDAiEtin5X0f2pa5HTsKSNRDqC2xYQcwkRPy7HZwURPy7HZxTTQiZCJ3r5HDwUWcjQ7Hr6NVXy/rSrJZrFQw2J0eVIcMjjSADV8T65avFFgVCFBts+Q9Z7reDEMogAdyMgo4uXT1AEwy3DRNHfAkyf38dJ0iQJ0y8ixfGgnwlEHUAvgLQmRSzBHb9IMxlf6kRUCpNRwQ6o2JKk9APPZgDVIKLEIbxTg6jTQo38weMoBeoYCsl1MxPTfaNk1G/DO6YADANCQUjEKbI5QAAAAAElFTkSuQmCC">
+<style>
+:root{
+  --ink:#1B1917; --ink2:#4A4339; --muted:#6B6254; --paper:#F6EFDF; --surface:#FFFDF6;
+  --line:#E1D5BD; --red:#BE3A1B; --redDark:#8C2A12; --redTint:#FBE5DA;
+  --yellow:#F0B233; --yellowTint:#FCF0CD; --yellowInk:#6A4706;
+  --teal:#1E5C52; --tealTint:#E0EFEA; --white:#FFFFFF;
+  --barInk:#171512; --barText:#FFF7E8;
+  --bar-h:68px; --cta-h:84px; --strip-h:0px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:radial-gradient(rgba(27,25,23,.055) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;
+  padding-bottom:104px;
+}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 12px 8px}
+
+/* ===== 최상단 고정 대가성 고지 바 (sticky, 13px 이상) ===== */
+.disclosure-bar{
+  position:sticky;top:0;z-index:1000;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:7px 10px;background:var(--barInk);color:var(--barText);
+  font-size:13px;line-height:1.4;letter-spacing:0;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+}
+.ad-badge{
+  flex:none;display:inline-block;background:var(--yellow);color:var(--barInk);
+  font-size:13px;font-weight:900;letter-spacing:.01em;padding:1px 6px;border-radius:5px;line-height:1.45;
+}
+.disclosure-text{margin:0;font-weight:700}
+
+/* ===== 딥링크 컨텍스트 띠 (sticky, 헤더 아래 고정) ===== */
+.context-strip{
+  position:sticky;top:var(--bar-h,68px);z-index:900;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:3px 8px 3px 12px;
+  background:var(--yellowTint);color:var(--yellowInk);
+  border-bottom:2px solid var(--yellow);
+  font-size:13px;font-weight:800;line-height:1.4;
+}
+.context-strip.is-warn{background:var(--redTint);color:var(--redDark);border-bottom-color:var(--red)}
+.context-text{margin:0;min-width:0;flex:1}
+.icon-btn{
+  flex:none;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 10px;border-radius:10px;border:1.5px solid currentColor;
+  background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.2;
+}
+
+/* ===== 헤더·히어로 ===== */
+.site-header{padding:10px 0 0}
+.brand-row{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;flex:none;display:block}
+.brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.brand-text b{font-size:17px;font-weight:900;letter-spacing:-.02em}
+.brand-text span{font-size:12px;color:var(--muted)}
+.brand-tag{margin-left:auto;flex:none;background:var(--tealTint);color:var(--teal);font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;line-height:1.4}
+.hero{padding:2px 0 0}
+.hero-disclosure{
+  margin:8px 0 6px;padding:6px 10px;font-size:13px;line-height:1.45;font-weight:700;
+  color:var(--ink2);background:var(--surface);border:1px dashed var(--line);border-radius:10px;
+}
+h1{margin:2px 0 4px;font-size:26px;line-height:1.22;letter-spacing:-.03em;font-weight:900}
+.hero-lead{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--ink2)}
+
+/* ===== 상단 번호 검색창 ===== */
+.code-search{margin:0 0 8px}
+.code-search label{display:block;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--ink2)}
+.search-row{display:flex;gap:8px}
+#code-input{
+  flex:1;min-width:0;height:46px;padding:0 12px;border:2px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:700;letter-spacing:.08em;
+}
+#code-input::placeholder{color:var(--muted);font-weight:600;letter-spacing:0}
+#code-input:focus-visible{border-color:var(--teal)}
+#code-submit{
+  flex:none;min-width:68px;height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--redDark);
+  background:var(--red);color:var(--white);font:inherit;font-size:15px;font-weight:800;cursor:pointer;
+}
+.search-status{margin:4px 0 0;font-size:12.5px;line-height:1.4;font-weight:700;color:var(--teal)}
+.search-status:empty{display:none}
+
+/* ===== 필터 ===== */
+.filter-row{display:flex;gap:8px;margin:0 0 4px}
+.filter-btn{
+  flex:1;min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--line);
+  background:var(--surface);color:var(--ink2);font:inherit;font-size:13px;font-weight:800;cursor:pointer;line-height:1.25;
+}
+.filter-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+
+h2{font-size:18px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 6px;font-weight:900}
+
+/* ===== 이번 주 대표 3개 ===== */
+.weekly-top{margin-top:2px}
+.top-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.top-card{
+  display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 10px;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+  text-decoration:none;color:var(--ink);
+}
+.top-card-copy{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.3}
+.top-card-copy b{font-size:15px;font-weight:900}
+.top-card-copy span{font-size:12.5px;color:var(--muted)}
+.top-card-go{flex:none;font-size:12.5px;font-weight:800;color:var(--teal);white-space:nowrap}
+.code-badge{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;height:28px;padding:0 8px;border-radius:8px;
+  background:var(--red);color:var(--white);font-size:14px;font-weight:900;letter-spacing:.04em;line-height:1;
+}
+
+/* ===== 상품 카드 ===== */
+.products{margin-top:4px}
+.product-list{display:grid;gap:10px}
+.product{
+  scroll-margin-top:calc(var(--bar-h,68px) + max(var(--cta-h,84px), var(--strip-h,0px)) + 12px);
+  background:var(--surface);border:1.5px solid var(--line);border-radius:16px;
+  padding:12px 14px 12px;
+}
+.product.is-target{
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(190,58,27,.20), 0 8px 20px rgba(190,58,27,.14);
+}
+.card-disclosure{
+  margin:0 0 8px;padding:4px 8px 4px 10px;border-left:4px solid var(--yellow);
+  font-size:12px;line-height:1.45;font-weight:700;color:var(--ink2);
+  background:var(--paper);border-radius:0 8px 8px 0;
+}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.status-badge{
+  display:inline-flex;align-items:center;min-height:28px;padding:2px 9px;border-radius:999px;
+  font-size:12px;font-weight:800;line-height:1.3;
+}
+.status-sample{background:var(--yellowTint);color:var(--yellowInk);border:1px solid var(--yellow)}
+.status-active{background:var(--tealTint);color:var(--teal);border:1px solid var(--teal)}
+.status-soon{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.status-info{background:var(--tealTint);color:var(--teal);border:1px solid var(--teal)}
+.product-info{border-style:dashed;border-color:var(--teal)}
+.card-info{
+  margin:0 0 8px;padding:4px 8px 4px 10px;border-left:4px solid var(--teal);
+  font-size:12px;line-height:1.45;font-weight:800;color:var(--teal);
+  background:var(--tealTint);border-radius:0 8px 8px 0;
+}
+.card-sub{
+  margin:0 0 8px;padding:5px 9px;font-size:13px;line-height:1.5;font-weight:700;color:var(--ink2);
+  background:var(--paper);border:1px dashed var(--line);border-radius:8px;
+}
+.info-note{margin:0;font-size:12.5px;line-height:1.45;font-weight:800;color:var(--teal)}
+h3{margin:0 0 6px;font-size:19px;line-height:1.3;letter-spacing:-.02em;font-weight:900}
+.card-points{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:4px}
+.card-points li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.card-points li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.soon-line{margin:0;font-size:13px;line-height:1.5;color:var(--ink2)}
+.soon-line + .cta-note{margin-top:6px}
+.cta-note{margin:0 0 4px;font-size:12px;line-height:1.45;color:var(--muted);font-weight:700}
+.btn-cta{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 16px;border-radius:12px;
+  background:var(--red);color:var(--white);text-decoration:none;
+  border:2px solid var(--redDark);font-size:15.5px;font-weight:800;line-height:1.2;
+}
+.btn-cta::after{content:"→";font-weight:900}
+details.more{margin-top:8px;border-top:1px dashed var(--line);padding-top:2px}
+details.more summary{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:44px;cursor:pointer;list-style:none;
+  font-size:13px;font-weight:800;color:var(--teal);line-height:1.3;
+}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-size:19px;line-height:1;font-weight:900}
+details.more[open] summary::after{content:"−"}
+.more-body{padding:2px 0 4px}
+.more-body p{margin:0 0 6px;font-size:13px;line-height:1.55;color:var(--ink2)}
+.flow-svg{display:block;width:100%;height:auto;margin:6px 0 8px}
+
+/* ===== 필터 결과 안내 ===== */
+.filter-results{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:10px;padding:6px 8px 6px 12px;border-radius:14px;
+  background:var(--tealTint);color:var(--teal);border:1.5px solid var(--teal);
+}
+.filter-results-text{margin:0;font-size:13px;font-weight:800;line-height:1.4}
+.filter-reset{
+  flex:none;min-height:44px;padding:0 12px;border-radius:10px;
+  border:1.5px solid var(--teal);background:var(--surface);color:var(--teal);
+  font:inherit;font-size:13px;font-weight:800;cursor:pointer;line-height:1.2;
+}
+
+/* ===== 푸터 ===== */
+.site-footer{margin-top:14px;padding:12px 14px 10px;background:var(--ink);color:var(--surface);border-radius:16px}
+.footer-brand{margin:0 0 6px;font-size:15px;font-weight:900;line-height:1.35}
+.footer-disclosure{margin:0 0 8px;padding:5px 0 5px 10px;border-left:4px solid var(--yellow);font-size:13px;font-weight:800;line-height:1.5}
+.footer-meta{margin:0 0 6px;font-size:12.5px;line-height:1.55}
+.footer-ai{font-weight:800}
+
+/* ===== 하단 고정 CTA ===== */
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:1000;
+  background:var(--surface);border-top:2px solid var(--line);
+  box-shadow:0 -4px 16px rgba(27,25,23,.18);
+  padding:6px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+.sticky-cta-inner{max-width:760px;margin:0 auto}
+.sticky-cta-note{margin:0 0 4px;font-size:12px;line-height:1.35;font-weight:700;color:var(--muted);text-align:center}
+.sticky-cta-btn{
+  display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;
+  border-radius:12px;background:var(--red);color:var(--white);border:2px solid var(--redDark);
+  text-decoration:none;font-size:15px;font-weight:800;line-height:1.2;
+}
+.sticky-cta-btn::after{content:"→";font-weight:900;margin-left:6px}
+
+/* ===== 예시 링크 안내 (자리표시자 차단) ===== */
+.ph-notice{
+  position:fixed;left:12px;right:12px;bottom:calc(var(--cta-h,84px) + 10px);z-index:1100;
+  display:none;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:14px;
+  background:var(--ink);color:var(--surface);font-size:13px;font-weight:700;line-height:1.45;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.ph-notice.show{display:flex}
+.ph-notice span{flex:1;min-width:0}
+.ph-notice button{
+  flex:none;min-width:56px;min-height:44px;border-radius:10px;border:1.5px solid var(--surface);
+  background:transparent;color:var(--surface);font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+}
+
+@media (min-width:640px){
+  .wrap{padding:0 24px 8px}
+  h1{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+@media print{
+  .disclosure-bar{position:static}
+  .sticky-cta,.ph-notice,.context-strip{display:none !important}
+  body{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="disclosure-bar" id="disclosure-bar" role="note" aria-label="광고 고지">
+  <span class="ad-badge">[광고]</span>
+  <p class="disclosure-text">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</div>
+
+<div class="context-strip" id="context-strip" role="status" aria-live="polite" hidden>
+  <p class="context-text" id="context-text"></p>
+  <button type="button" class="icon-btn" id="context-close" aria-label="안내 띠 닫기">닫기</button>
+</div>
+
+<div class="wrap">
+  <header class="site-header">
+    <div class="brand-row">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#BE3A1B"/>
+        <rect x="15" y="12" width="18" height="24" rx="5" fill="#FFFDF6"/>
+        <circle cx="21" cy="21" r="2.6" fill="#1B1917"/>
+        <circle cx="27" cy="21" r="2.6" fill="#1B1917"/>
+        <rect x="11" y="17" width="3" height="14" rx="1.5" fill="#F0B233"/>
+        <rect x="34" y="17" width="3" height="14" rx="1.5" fill="#F0B233"/>
+      </svg>
+      <span class="brand-text">
+        <b>특이템 창고</b>
+        <span>상품 번호 허브</span>
+      </span>
+      <span class="brand-tag">번호 3자리로 찾기</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <header class="hero">
+      <p class="hero-disclosure" id="hero-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <h1>릴스 속 번호로 찾는<br>상품 번호 허브</h1>
+      <p class="hero-lead">번호 3자리를 넣으면 해당 카드로 바로 이동해요.</p>
+
+      <form class="code-search" id="code-search" role="search" novalidate>
+        <label for="code-input">상품 번호 3자리</label>
+        <div class="search-row">
+          <input id="code-input" name="code" type="text" inputmode="numeric" maxlength="3" pattern="[0-9]*" autocomplete="off" placeholder="예: 102" aria-describedby="search-status">
+          <button type="submit" id="code-submit">이동</button>
+        </div>
+        <p class="search-status" id="search-status" aria-live="polite"></p>
+      </form>
+
+      <div class="filter-row" role="group" aria-label="상품 필터">
+        <button type="button" class="filter-btn" id="filter-all" aria-pressed="true">전체 카드 10</button>
+        <button type="button" class="filter-btn" id="filter-top" aria-pressed="false">이번 주 대표 3개</button>
+      </div>
+    </header>
+
+    <section class="weekly-top" id="weekly-top" aria-labelledby="weekly-top-title">
+      <h2 id="weekly-top-title">이번 주 대표 3개</h2>
+      <ul class="top-list">
+        <li>
+          <a class="top-card" href="#p101" data-jump="101">
+            <span class="code-badge">101</span>
+            <span class="top-card-copy"><b>준비 중</b><span>상품 확정 후 공개</span></span>
+            <span class="top-card-go">카드 보기</span>
+          </a>
+        </li>
+        <li>
+          <a class="top-card" href="#p102" data-jump="102">
+            <span class="code-badge">102</span>
+            <span class="top-card-copy"><b>상품 준비 중</b><span>링크 연결 후 공개</span></span>
+            <span class="top-card-go">카드 보기</span>
+          </a>
+        </li>
+        <li>
+          <a class="top-card" href="#p103" data-jump="103">
+            <span class="code-badge">103</span>
+            <span class="top-card-copy"><b>준비 중</b><span>확정과 검수 뒤 공개</span></span>
+            <span class="top-card-go">카드 보기</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="products" id="products" aria-labelledby="products-title">
+      <h2 id="products-title">상품 번호별 카드</h2>
+      <div class="product-list">
+
+        <article class="product product-soon" id="p101" data-code="101" data-status="soon" data-top="true" data-short="준비 중" aria-labelledby="p101-title">
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <div class="card-head">
+            <span class="code-badge">101</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p101-title">101번 · 준비 중</h3>
+          <p class="card-sub">치수·설치 조건·호환 여부: 상품 확정 후 판매 페이지 기준으로 표기</p>
+          <ul class="card-points">
+            <li>아직 상품이 확정되지 않아 준비 중이에요.</li>
+            <li>상품명·가격·효능은 확인된 뒤에만 적어요.</li>
+            <li>상품 링크는 검수와 승인 뒤에 연결돼요.</li>
+          </ul>
+          <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <!-- COUPANG_LINK_SLOT:p101 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
+          <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="101번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
+          <details class="more">
+            <summary>상세 안내 펼치기</summary>
+            <div class="more-body">
+              <p>이 카드는 상품이 확정되기 전까지 준비 중 상태예요. 확인되지 않은 효능·수치·후기는 넣지 않아요.</p>
+              <p>상품이 확정되면 101번 카드 내용을 실제 확인 정보로 갱신해요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-soon" id="p102" data-code="102" data-status="soon" data-top="true" data-short="준비 중" aria-labelledby="p102-title">
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <div class="card-head">
+            <span class="code-badge">102</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p102-title">102번 · 준비 중</h3>
+          <p class="card-sub">용량 470ml · 분사·따르기 2way · 치수·호환 여부는 판매 페이지에서 확인</p>
+          <ul class="card-points">
+            <li>릴스에서 보신 세 자리 번호로 이 카드에 바로 들어와요.</li>
+            <li>상품명·가격·링크는 검수와 승인 뒤에 확정돼요.</li>
+            <li>확인되지 않은 효능·후기는 표시하지 않아요.</li>
+          </ul>
+          <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <!-- COUPANG_LINK_SLOT:p102 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
+          <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="102번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
+          <details class="more">
+            <summary>사용 순서 펼치기</summary>
+            <div class="more-body">
+              <p>102번 상품은 준비 중이에요. 상품명·가격·고지 문구는 확정과 검수 뒤에 표시돼요.</p>
+              <svg class="flow-svg" viewBox="0 0 316 190" role="img" aria-labelledby="flow-svg-title flow-svg-desc">
+                <title id="flow-svg-title">번호 허브 사용 순서 도해</title>
+                <desc id="flow-svg-desc">1단계 릴스에서 세 자리 번호 확인, 2단계 허브 검색창에 번호 입력, 3단계 카드에서 상품 페이지로 이동</desc>
+                <rect x="1" y="1" width="314" height="52" rx="12" fill="#FFFDF6" stroke="#E1D5BD" stroke-width="1.5"/>
+                <circle cx="26" cy="27" r="14" fill="#BE3A1B"/>
+                <text x="26" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">1</text>
+                <text x="50" y="24" font-size="14" font-weight="800" fill="#1B1917">릴스에서 번호 확인</text>
+                <text x="50" y="43" font-size="13" fill="#4A4339">화면에 적힌 세 자리 번호 (예: 102)</text>
+                <path d="M158 56 v8 M152 60 l6 6 l6 -6" fill="none" stroke="#6B6254" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="1" y="69" width="314" height="52" rx="12" fill="#FFFDF6" stroke="#E1D5BD" stroke-width="1.5"/>
+                <circle cx="26" cy="95" r="14" fill="#BE3A1B"/>
+                <text x="26" y="100" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">2</text>
+                <text x="50" y="92" font-size="14" font-weight="800" fill="#1B1917">검색창에 번호 입력</text>
+                <text x="50" y="111" font-size="13" fill="#4A4339">001~005도 101~105로 자동 변환</text>
+                <path d="M158 124 v8 M152 128 l6 6 l6 -6" fill="none" stroke="#6B6254" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="1" y="137" width="314" height="52" rx="12" fill="#FFFDF6" stroke="#E1D5BD" stroke-width="1.5"/>
+                <circle cx="26" cy="163" r="14" fill="#BE3A1B"/>
+                <text x="26" y="168" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">3</text>
+                <text x="50" y="160" font-size="14" font-weight="800" fill="#1B1917">카드에서 상품 페이지로</text>
+                <text x="50" y="179" font-size="13" fill="#4A4339">지금은 준비 중 안내만 표시돼요</text>
+              </svg>
+              <p>상품 링크는 검수와 승인 뒤에 연결돼요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-soon" id="p103" data-code="103" data-status="soon" data-top="true" data-short="준비 중" aria-labelledby="p103-title">
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <div class="card-head">
+            <span class="code-badge">103</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p103-title">103번 · 준비 중</h3>
+          <p class="card-sub">치수·용량·설치 조건·호환 여부: 상품 확정 후 표기</p>
+          <p class="soon-line">상품 확정과 검수를 거친 뒤 카드가 열려요.</p>
+          <details class="more">
+            <summary>준비 중 카드 안내 펼치기</summary>
+            <div class="more-body">
+              <p>103번은 아직 상품이 확정되지 않아 준비 중 상태예요. 이동 버튼은 상품이 확정된 뒤에 열려요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-soon" id="p104" data-code="104" data-status="soon" data-short="준비 중" aria-labelledby="p104-title">
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <div class="card-head">
+            <span class="code-badge">104</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p104-title">104번 · 준비 중</h3>
+          <p class="card-sub">치수·용량·설치 조건·호환 여부: 상품 확정 후 표기</p>
+          <p class="soon-line">상품 확정과 검수를 거친 뒤 카드가 열려요.</p>
+          <details class="more">
+            <summary>준비 중 카드 안내 펼치기</summary>
+            <div class="more-body">
+              <p>104번은 아직 상품이 확정되지 않아 준비 중 상태예요. 이동 버튼은 상품이 확정된 뒤에 열려요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-soon" id="p105" data-code="105" data-status="soon" data-short="준비 중" aria-labelledby="p105-title">
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <div class="card-head">
+            <span class="code-badge">105</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p105-title">105번 · 준비 중</h3>
+          <p class="card-sub">치수·용량·설치 조건·호환 여부: 상품 확정 후 표기</p>
+          <p class="soon-line">상품 확정과 검수를 거친 뒤 카드가 열려요.</p>
+          <details class="more">
+            <summary>준비 중 카드 안내 펼치기</summary>
+            <div class="more-body">
+              <p>105번은 아직 상품이 확정되지 않아 준비 중 상태예요. 이동 버튼은 상품이 확정된 뒤에 열려요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-soon" id="p106" data-code="106" data-status="soon" data-short="아이홈 이지스탠드 우산꽂이" aria-labelledby="p106-title">
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <div class="card-head">
+            <span class="code-badge">106</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p106-title">106번 · 아이홈 이지스탠드 우산꽂이</h3>
+          <p class="card-sub">기둥 사이에 꽂아 세우는 스탠드형 · 치수·설치 조건은 상품 페이지에서 확인</p>
+          <p class="soon-line">상품 링크 준비와 검수를 거친 뒤 열려요.</p>
+          <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <!-- COUPANG_LINK_SLOT:p106 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
+          <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="106번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
+          <details class="more">
+            <summary>준비 중 카드 안내 펼치기</summary>
+            <div class="more-body">
+              <p>106번 상품은 확정됐고, 지금은 상품 링크를 준비 중이에요. 링크와 가격 정보는 검수 뒤에 표시돼요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-soon" id="p107" data-code="107" data-status="soon" data-short="앤슬론 몰리 회전 책장" aria-labelledby="p107-title">
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <div class="card-head">
+            <span class="code-badge">107</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p107-title">107번 · 앤슬론 몰리 회전 책장</h3>
+          <p class="card-sub">투명 패널 회전 책장 · 단수·너비 옵션과 설치 조건은 상품 페이지에서 확인</p>
+          <p class="soon-line">상품 링크 준비와 검수를 거친 뒤 열려요.</p>
+          <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <!-- COUPANG_LINK_SLOT:p107 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
+          <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="107번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
+          <details class="more">
+            <summary>준비 중 카드 안내 펼치기</summary>
+            <div class="more-body">
+              <p>107번 상품은 확정됐고, 지금은 상품 링크를 준비 중이에요. 옵션별 가격과 치수는 검수 뒤에 표시돼요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-soon" id="p108" data-code="108" data-status="soon" data-short="GOOD MOMENT 회전 전신거울 행거" aria-labelledby="p108-title">
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <div class="card-head">
+            <span class="code-badge">108</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p108-title">108번 · GOOD MOMENT 튼튼한 회전 전신거울 원목 수납 옷걸이 행거</h3>
+          <p class="card-sub">회전 전신거울·수납 옷걸이 · 치수·설치 조건은 상품 페이지에서 확인</p>
+          <p class="soon-line">상품 링크 준비와 검수를 거친 뒤 열려요.</p>
+          <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <!-- COUPANG_LINK_SLOT:p108 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
+          <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="108번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
+          <details class="more">
+            <summary>준비 중 카드 안내 펼치기</summary>
+            <div class="more-body">
+              <p>108번 상품은 확정됐고, 지금은 상품 링크를 준비 중이에요. 옵션별 가격과 치수는 검수 뒤에 표시돼요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-soon" id="p109" data-code="109" data-status="soon" data-short="벨노르 현관벤치 신발장" aria-labelledby="p109-title">
+          <p class="card-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <div class="card-head">
+            <span class="code-badge">109</span>
+            <span class="status-badge status-soon">준비 중</span>
+          </div>
+          <h3 id="p109-title">109번 · 벨노르 현관벤치 신발장 대나무 쿠션 벤치의자 2단 신발정리대 수납선반</h3>
+          <p class="card-sub">대나무 2단 신발 수납 벤치 · 치수·조립 조건은 상품 페이지에서 확인</p>
+          <p class="soon-line">상품 링크 준비와 검수를 거친 뒤 열려요.</p>
+          <p class="cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+          <!-- COUPANG_LINK_SLOT:p109 | 실링크 발급 시 아래 href의 #example-pending을 link.coupang.com 파트너스 URL로 교체 -->
+          <a class="btn-cta" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="109번 상품 페이지 보기 (새 창)">상품 페이지 보기</a>
+          <details class="more">
+            <summary>준비 중 카드 안내 펼치기</summary>
+            <div class="more-body">
+              <p>109번 상품은 확정됐고, 지금은 상품 링크를 준비 중이에요. 옵션 구성과 치수는 검수 뒤에 표시돼요.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="product product-info" id="p901" data-code="901" data-status="info" data-short="[정보] 비제휴 정보 글" aria-labelledby="p901-title">
+          <p class="card-info">[정보] 비제휴 정보 글 · 제휴 링크 없음 · 수수료 미수령</p>
+          <div class="card-head">
+            <span class="code-badge">901</span>
+            <span class="status-badge status-info">정보 글</span>
+          </div>
+          <h3 id="p901-title">901번 · [정보] 주방 오일 스프레이 고르는 기준</h3>
+          <p class="card-sub">용량·재질·분리 세척 여부는 주문 전에 판매 페이지에서 확인</p>
+          <ul class="card-points">
+            <li>이 카드는 제휴 링크가 없는 정보 글이에요. 구매 링크를 싣지 않고 수수료도 받지 않아요.</li>
+            <li>확인할 것: 용량(ml), 분사·따르기 방식, 분리 세척 가능 여부, 재질 표기.</li>
+            <li>특정 상품을 추천하지 않으며 가격·재고·스펙은 판매 페이지에서 직접 확인해 주세요.</li>
+          </ul>
+          <p class="info-note">제휴 링크 없음 · 비제휴 정보 글 · 가격 변동 가능</p>
+          <details class="more">
+            <summary>정보 글 안내 펼치기</summary>
+            <div class="more-body">
+              <p>901번은 상품 카드가 아니라 정보 글 예시예요. 번호 검색과 딥링크는 상품 카드와 같게 동작하고, 구매 버튼과 하단 고정 버튼은 나오지 않아요.</p>
+            </div>
+          </details>
+        </article>
+
+      </div>
+
+      <div class="filter-results" id="filter-results" hidden>
+        <p class="filter-results-text" id="filter-results-text">전체 카드 표시 중</p>
+        <button type="button" class="filter-reset" id="filter-reset">전체 카드 보기</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">특이템 창고 · 상품 번호 허브</p>
+    <p class="footer-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="footer-meta">상품·가격·링크는 검수와 승인 뒤에 연결되며 가격은 변동될 수 있어요.</p>
+    <p class="footer-meta footer-ai">이 페이지의 모든 도해와 이미지는 전부 AI 연출 이미지이며 실제 제품과 다릅니다. (AI 연출 이미지 · 실제 제품과 다름)</p>
+    <p class="footer-meta">정보 오류를 발견하면 정정합니다. 정리일 2026-12-23 · © 특이템 창고</p>
+  </footer>
+</div>
+
+<div class="sticky-cta" id="sticky-cta">
+  <div class="sticky-cta-inner">
+    <p class="sticky-cta-note" id="sticky-cta-note">쿠팡 파트너스 링크 · 가격은 변동될 수 있음</p>
+    <a class="sticky-cta-btn" id="sticky-cta-link" data-cta="true" href="#example-pending" rel="sponsored noopener" target="_blank" aria-label="102번 상품 페이지 보기 (새 창)">
+      <span id="sticky-cta-label">102번 상품 페이지 보기</span>
+    </a>
+  </div>
+</div>
+
+<div class="ph-notice" id="ph-notice" role="status" aria-live="polite">
+  <span id="ph-notice-text">준비 중 · 곧 업데이트됩니다. 상품 링크는 검수와 승인 뒤에 연결돼요.</span>
+  <button type="button" id="ph-notice-close" aria-label="안내 닫기">닫기</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var EXAMPLE_HREF = "#example-pending";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".product"));
+  var bar = document.getElementById("disclosure-bar");
+  var ctaBar = document.getElementById("sticky-cta");
+  var ctaLink = document.getElementById("sticky-cta-link");
+  var ctaLabel = document.getElementById("sticky-cta-label");
+  var form = document.getElementById("code-search");
+  var input = document.getElementById("code-input");
+  var statusEl = document.getElementById("search-status");
+  var strip = document.getElementById("context-strip");
+  var stripText = document.getElementById("context-text");
+  var stripClose = document.getElementById("context-close");
+  var btnAll = document.getElementById("filter-all");
+  var btnTop = document.getElementById("filter-top");
+  var results = document.getElementById("filter-results");
+  var resultsText = document.getElementById("filter-results-text");
+  var resultsReset = document.getElementById("filter-reset");
+  var notice = document.getElementById("ph-notice");
+  var noticeClose = document.getElementById("ph-notice-close");
+  var topLinks = Array.prototype.slice.call(document.querySelectorAll(".top-card[data-jump]"));
+  var state = { code: null, topOnly: false };
+
+  function cardByCode(code) {
+    for (var i = 0; i < cards.length; i++) {
+      if (parseInt(cards[i].getAttribute("data-code"), 10) === code) return cards[i];
+    }
+    return null;
+  }
+
+  function parseCode(raw) {
+    var digits = String(raw == null ? "" : raw).replace(/[^0-9]/g, "");
+    if (!digits.length || digits.length > 3) return NaN;
+    var n = parseInt(digits, 10);
+    if (digits.length === 3 && n >= 1 && n <= 5) n += 100;
+    return n;
+  }
+
+  function isValidCode(n) {
+    return !isNaN(n) && ((n >= 101 && n <= 109) || n === 901);
+  }
+
+  function setStatus(text) {
+    statusEl.textContent = text || "";
+  }
+
+  function writeHash(value) {
+    try {
+      var base = window.location.pathname + window.location.search;
+      history.replaceState(null, "", value ? value : base);
+    } catch (e) {
+      /* file:// 등에서 막히면 해시 정규화만 생략 */
+    }
+  }
+
+  function measure() {
+    var bh = Math.round(bar.getBoundingClientRect().height);
+    var ch = ctaBar.hidden ? 0 : Math.round(ctaBar.getBoundingClientRect().height);
+    var sh = strip.hidden ? 0 : Math.round(strip.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--bar-h", bh + "px");
+    document.documentElement.style.setProperty("--cta-h", ch + "px");
+    document.documentElement.style.setProperty("--strip-h", sh + "px");
+  }
+
+  function showStrip(text, warn) {
+    stripText.textContent = text;
+    strip.hidden = false;
+    if (warn) strip.classList.add("is-warn");
+    else strip.classList.remove("is-warn");
+    measure();
+  }
+
+  function hideStrip() {
+    strip.hidden = true;
+    strip.classList.remove("is-warn");
+    measure();
+  }
+
+  function updateStickyCta(code) {
+    var card = cardByCode(code) || cardByCode(102);
+    var st = card ? card.getAttribute("data-status") : "soon";
+    var cardCta = card ? card.querySelector('.btn-cta[data-cta="true"]') : null;
+    if (!card || st === "info" || !cardCta) {
+      ctaBar.hidden = true;
+      measure();
+      return;
+    }
+    var c = card.getAttribute("data-code");
+    var href = cardCta.getAttribute("href") || EXAMPLE_HREF;
+    ctaBar.hidden = false;
+    ctaLink.setAttribute("href", href);
+    ctaLink.setAttribute("aria-label", c + "번 상품 페이지 보기 (새 창)");
+    ctaLabel.textContent = c + "번 상품 페이지 보기";
+    measure();
+  }
+
+  function applyFilter() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var code = parseInt(card.getAttribute("data-code"), 10);
+      var matchCode = state.code === null || code === state.code;
+      var matchTop = !state.topOnly || card.getAttribute("data-top") === "true";
+      var show = matchCode && matchTop;
+      card.hidden = !show;
+      if (show) shown += 1;
+      else card.classList.remove("is-target");
+    });
+    btnAll.setAttribute("aria-pressed", String(state.code === null && !state.topOnly));
+    btnTop.setAttribute("aria-pressed", String(state.code === null && state.topOnly));
+    if (state.code !== null || state.topOnly) {
+      resultsText.textContent = state.code !== null
+        ? state.code + "번 카드만 표시 중"
+        : "이번 주 대표 3개만 표시 중";
+      results.hidden = false;
+    } else {
+      results.hidden = true;
+    }
+    return shown;
+  }
+
+  function scrollToCard(card) {
+    if (!card) return;
+    window.requestAnimationFrame(function () {
+      card.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+  }
+
+  function selectCode(code, opts) {
+    opts = opts || {};
+    var card = cardByCode(code);
+    if (!card) {
+      state.code = null;
+      state.topOnly = false;
+      applyFilter();
+      cards.forEach(function (c) { c.classList.remove("is-target"); });
+      showStrip("등록되지 않은 번호예요. 101~109 중에서 입력해 주세요.", true);
+      setStatus("등록되지 않은 번호예요. 101~109 중에서 입력해 주세요.");
+      updateStickyCta(null);
+      return false;
+    }
+    state.code = opts.filter ? code : null;
+    state.topOnly = false;
+    applyFilter();
+    cards.forEach(function (c) { c.classList.toggle("is-target", c === card); });
+    var shortName = card.getAttribute("data-short") || "";
+    var kind = card.getAttribute("data-status") === "info" ? "정보 글이에요" : "상품이에요";
+    showStrip("릴스에서 보신 " + code + "번 " + kind + " · " + shortName, false);
+    updateStickyCta(code);
+    setStatus(code + "번 카드로 이동했어요.");
+    if (opts.scroll !== false) scrollToCard(card);
+    return true;
+  }
+
+  function resetView(message) {
+    state.code = null;
+    state.topOnly = false;
+    applyFilter();
+    cards.forEach(function (c) { c.classList.remove("is-target"); });
+    hideStrip();
+    updateStickyCta(null);
+    setStatus(message || "");
+    writeHash("");
+  }
+
+  function submitSearch() {
+    var raw = input.value.trim();
+    if (!raw) { resetView("전체 카드를 보여드려요."); return; }
+    var code = parseCode(raw);
+    if (!isValidCode(code)) {
+      selectCode(isNaN(code) ? -1 : code);
+      return;
+    }
+    selectCode(code, { filter: true });
+    writeHash("#" + code);
+    measure();
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      submitSearch();
+    });
+  }
+  if (input) {
+    input.addEventListener("input", function () {
+      var digits = input.value.replace(/[^0-9]/g, "").slice(0, 3);
+      if (digits !== input.value) input.value = digits;
+      if (digits.length === 3) submitSearch();
+      else if (digits.length === 0 && state.code !== null) resetView("전체 카드를 보여드려요.");
+    });
+  }
+  if (btnAll) btnAll.addEventListener("click", function () { input.value = ""; resetView("전체 카드를 보여드려요."); });
+  if (btnTop) btnTop.addEventListener("click", function () {
+    state.code = null;
+    state.topOnly = true;
+    applyFilter();
+    cards.forEach(function (c) { c.classList.remove("is-target"); });
+    hideStrip();
+    updateStickyCta(null);
+    setStatus("이번 주 대표 3개 카드만 보여드려요.");
+  });
+  if (resultsReset) resultsReset.addEventListener("click", function () { input.value = ""; resetView("전체 카드를 보여드려요."); });
+
+  topLinks.forEach(function (link) {
+    link.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var code = parseInt(link.getAttribute("data-jump"), 10);
+      if (selectCode(code, { filter: false })) writeHash("#" + code);
+    });
+  });
+
+  if (stripClose) stripClose.addEventListener("click", hideStrip);
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var link = (t && typeof t.closest === "function") ? t.closest('a[data-cta="true"]') : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("example-pending") !== -1) {
+      ev.preventDefault();
+      if (notice) notice.classList.add("show");
+    }
+  });
+  if (noticeClose) noticeClose.addEventListener("click", function () { notice.classList.remove("show"); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && notice) notice.classList.remove("show");
+  });
+
+  function handleHash() {
+    var h = window.location.hash || "";
+    var m = /^#p?(\d{1,3})$/.exec(h);
+    if (!m || m[1].length !== 3) return;
+    var code = parseCode(m[1]);
+    if (isValidCode(code)) {
+      selectCode(code, { filter: false });
+      if (h !== "#" + code) writeHash("#" + code);
+    } else {
+      selectCode(isNaN(code) ? -1 : code);
+    }
+  }
+
+  measure();
+  handleHash();
+  window.addEventListener("hashchange", handleHash);
+  window.addEventListener("resize", measure);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { measure(); });
+  }
+})();
+</script>
+</body>
+</html>
